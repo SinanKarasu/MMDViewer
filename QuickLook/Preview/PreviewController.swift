@@ -53,7 +53,7 @@ final class PreviewController: QLPreviewProvider, QLPreviewingController {
         context.evaluateScript("var window = {}; var setTimeout = () => 0; var clearTimeout = () => {}; var setInterval = setTimeout; var clearInterval = clearTimeout;")
         context.evaluateScript(try String(contentsOf: rendererURL, encoding: .utf8), withSourceURL: rendererURL)
         guard let renderer = context.evaluateScript("window.render"), !renderer.isUndefined,
-              let result = renderer.call(withArguments: [source, ["htmlTags": false, "breaks": false]]),
+              let result = renderer.call(withArguments: [source, ["htmlTags": false, "breaks": true]]),
               result.isString, let html = result.toString()
         else {
             let detail = context.exception?.toString() ?? "The Mathpix renderer did not return HTML."
